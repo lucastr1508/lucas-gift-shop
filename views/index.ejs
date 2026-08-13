@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LucasGiftShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @media (min-width: 992px) {
+            .col-custom {
+                flex: 0 0 auto;
+                width: 20%;
+            }
+            .card-img-top {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .col-custom {
+                flex: 0 0 auto;
+                width: 50%;
+                padding-left: 4px;
+                padding-right: 4px;
+            }
+            .card-img-top {
+                height: 130px;
+            }
+            .product-title {
+                font-size: 0.8rem !important;
+            }
+            .product-price {
+                font-size: 0.85rem !important;
+            }
+            .btn-mobile {
+                font-size: 0.72rem !important;
+                padding: 3px 6px;
+            }
+
+            .navbar .container-fluid {
+                display: flex;
+                flex-direction: row-reverse;
+                justify-content: space-between;
+            }
+
+            .navbar-collapse {
+                position: absolute;
+                top: 100%;
+                left: 10px;
+                right: auto;
+                width: 200px;
+                background-color: #212529;
+                padding: 12px 15px;
+                z-index: 9999;
+                border-radius: 0 0 8px 8px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+                text-align: left;
+            }
+        }
+
+        .card-img-top {
+            object-fit: contain;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top position-relative">
+        <div class="container-fluid px-3 px-lg-4">
+            <a class="navbar-brand fw-bold" href="/">LucasGiftShop</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto pt-2 pt-lg-0 align-items-lg-center">
+                    <% if (user) { %>
+                        <% if (user.role === 'admin') { %>
+                            <!-- CÁC CHỨC NĂNG CỦA ADMIN TRONG MENU 3 GẠCH -->
+                            <a class="nav-link text-info fw-bold me-2" href="/admin/add-product">Thêm sản phẩm</a>
+                            <a class="nav-link text-info fw-bold me-2" href="/admin/users">Quản lý Nhân viên</a>
+                        <% } %>
+
+                        <span class="nav-link <%= user.role === 'admin' ? 'text-danger' : 'text-warning' %> fw-bold">
+                            [<%= user.role === 'admin' ? 'ADMIN' : 'Nhân viên' %>] <%= user.fullname %>
+                        </span>
+                        <a class="nav-link" href="/logout">Đăng xuất</a>
+                    <% } else { %>
+                        <a class="nav-link" href="/login">Đăng nhập</a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-2 px-lg-4 mt-3 mt-lg-4">
+        <!-- DANH SÁCH SẢN PHẨM -->
+        <h4 class="mb-3 fw-bold fs-5 fs-lg-4">Sản phẩm hiện có</h4>
+        <div class="row g-2 g-lg-3">
+            <% products.forEach(p => { %>
+                <div class="col-custom mb-2 mb-lg-3">
+                    <div class="card h-100 shadow-sm border-0">
+                        <a href="/product/<%= p.id %>">
+                            <img src="<%= p.image %>" class="card-img-top" alt="<%= p.name %>">
+                        </a>
+                        <div class="card-body p-2 text-center d-flex flex-column justify-content-between">
+                            <div>
+                                <a href="/product/<%= p.id %>" class="text-decoration-none text-dark">
+                                    <h6 class="card-title text-truncate fw-bold mb-1 product-title" title="<%= p.name %>"><%= p.name %></h6>
+                                </a>
+                                <p class="text-danger fw-bold mb-1 product-price"><%= p.price.toLocaleString('vi-VN') %> VNĐ</p>
+                                <p class="card-text text-muted small mb-2 text-truncate d-none d-md-block" style="font-size: 0.75rem;"><%= p.description %></p>
+                            </div>
+                            
+                            <div>
+                                <a href="/checkout/<%= p.id %>" class="btn btn-primary btn-sm w-100 mb-1 btn-mobile">Mua ngay</a>
+                                
+                                <% if (user && user.role === 'admin') { %>
+                                    <div class="btn-group w-100 mt-1">
+                                        <a href="/admin/edit-product/<%= p.id %>" class="btn btn-warning btn-sm btn-mobile">Sửa</a>
+                                        <a href="/admin/delete-product/<%= p.id %>" onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?')" class="btn btn-danger btn-sm btn-mobile">Xóa</a>
+                                    </div>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

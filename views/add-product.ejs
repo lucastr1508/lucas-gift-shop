@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm sản phẩm - LucasGiftShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @media (max-width: 991.98px) {
+            .navbar .container-fluid {
+                display: flex;
+                flex-direction: row-reverse;
+                justify-content: space-between;
+            }
+            .navbar-collapse {
+                position: absolute;
+                top: 100%;
+                left: 10px;
+                right: auto;
+                width: 200px;
+                background-color: #212529;
+                padding: 12px 15px;
+                z-index: 9999;
+                border-radius: 0 0 8px 8px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navbar đồng bộ -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top position-relative">
+        <div class="container-fluid px-3 px-lg-4">
+            <a class="navbar-brand fw-bold" href="/">LucasGiftShop</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto pt-2 pt-lg-0 align-items-lg-center">
+                    <a class="nav-link text-warning fw-bold" href="/">Trang chủ</a>
+                    <% if (user) { %>
+                        <% if (user.role === 'admin') { %>
+                            <a class="nav-link text-info fw-bold" href="/admin/users">Quản lý Nhân viên</a>
+                        <% } %>
+                        <a class="nav-link text-danger" href="/logout">Đăng xuất</a>
+                    <% } else { %>
+                        <a class="nav-link" href="/login">Đăng nhập</a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4" style="max-width: 600px;">
+        <a href="/" class="btn btn-outline-secondary btn-sm mb-3">
+            ← Quay lại trang chủ
+        </a>
+
+        <div class="card border-primary shadow-sm">
+            <div class="card-header bg-primary text-white fw-bold">
+                THÊM SẢN PHẨM MỚI
+            </div>
+            <div class="card-body p-3 p-md-4">
+                <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+
+                <form action="/admin/add-product" method="POST" class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Tên sản phẩm</label>
+                        <input type="text" name="name" class="form-control" placeholder="Ví dụ: Thẻ iTunes 50$" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Giá tiền (VNĐ)</label>
+                        <input type="number" name="price" class="form-control" placeholder="1250000" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Đường dẫn ảnh (Mặc định: /itunes.png)</label>
+                        <input type="text" name="image" class="form-control" value="/itunes.png">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Mô tả ngắn</label>
+                        <textarea name="description" class="form-control" rows="3" placeholder="Mô tả sản phẩm..."></textarea>
+                    </div>
+                    <div class="col-12 text-end mt-4">
+                        <button type="submit" class="btn btn-success fw-bold w-100">Thêm vào cửa hàng</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

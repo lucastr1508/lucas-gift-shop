@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Nhân viên - LucasGiftShop</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @media (max-width: 991.98px) {
+            .navbar .container-fluid {
+                display: flex;
+                flex-direction: row-reverse;
+                justify-content: space-between;
+            }
+            .navbar-collapse {
+                position: absolute;
+                top: 100%;
+                left: 10px;
+                right: auto;
+                width: 200px;
+                background-color: #212529;
+                padding: 12px 15px;
+                z-index: 9999;
+                border-radius: 0 0 8px 8px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <!-- Navbar đồng bộ -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top position-relative">
+        <div class="container-fluid px-3 px-lg-4">
+            <a class="navbar-brand fw-bold" href="/">LucasGiftShop</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto pt-2 pt-lg-0 align-items-lg-center">
+                    <a class="nav-link text-warning fw-bold" href="/">Trang chủ</a>
+                    <% if (user && user.role === 'admin') { %>
+                        <a class="nav-link text-info fw-bold" href="/admin/add-product">Thêm sản phẩm</a>
+                    <% } %>
+                    <a class="nav-link text-danger" href="/logout">Đăng xuất</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-4" style="max-width: 800px;">
+        <h4 class="fw-bold mb-4">QUẢN LÝ TÀI KHOẢN NHÂN VIÊN</h4>
+
+        <!-- Form tạo nhân viên mới -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-primary text-white fw-bold">
+                Tạo tài khoản Nhân viên mới
+            </div>
+            <div class="card-body">
+                <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+                
+                <form action="/admin/create-staff" method="POST" class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <label class="form-label fw-bold">Tên nhân viên</label>
+                        <input type="text" name="fullname" class="form-control" required placeholder="Nhập tên nhân viên">
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label fw-bold">Email đăng nhập</label>
+                        <input type="email" name="email" class="form-control" required placeholder="nv@email.com">
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label fw-bold">Mật khẩu khởi tạo</label>
+                        <input type="password" name="password" class="form-control" required placeholder="Nhập mật khẩu">
+                    </div>
+                    <div class="col-12 text-end">
+                        <button type="submit" class="btn btn-success fw-bold">Tạo tài khoản</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Danh sách nhân viên -->
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white fw-bold">
+                Danh sách Nhân viên hiện có
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>STT</th>
+                                <th>Tên nhân viên</th>
+                                <th>Email</th>
+                                <th>Vai trò</th>
+                                <th class="text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (staffList.length === 0) { %>
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-3">Chưa có tài khoản nhân viên nào được tạo.</td>
+                                </tr>
+                            <% } else { %>
+                                <% staffList.forEach((staff, index) => { %>
+                                    <tr>
+                                        <td><%= index + 1 %></td>
+                                        <td class="fw-bold"><%= staff.fullname %></td>
+                                        <td><%= staff.email %></td>
+                                        <td><span class="badge bg-secondary">Nhân viên</span></td>
+                                        <td class="text-center">
+                                            <a href="/admin/delete-staff/<%= staff.id %>" onclick="return confirm('Bạn có chắc muốn xóa tài khoản nhân viên này?')" class="btn btn-danger btn-sm">Xóa</a>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
